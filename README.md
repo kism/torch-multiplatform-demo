@@ -33,8 +33,27 @@ source .venv/bin/activate
 Run the demo.
 
 ```bash
-python3 main.py
+torch-multiplatform-demo
 ```
+
+## Run on Slurm
+
+Home directories are shared across the cluster, so set up once on the controller (see Setup above) and the venv works on every node.
+
+Interactive test on a GPU node:
+
+```bash
+srun -p gpu --gres=gpu:1 uv run --frozen torch-multiplatform-demo
+```
+
+Batch job, output goes to `torch-demo-<jobid>.out` in the current directory:
+
+```bash
+sbatch demo.sbatch
+squeue --me
+```
+
+Use `-p cpu` and drop `--gres` to run on CPU only nodes. The Linux wheels are built for CUDA 13.2, so the node's driver (`nvidia-smi`, top right) must support 13.2 or newer.
 
 ## Upgrade Dependencies
 

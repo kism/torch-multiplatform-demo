@@ -2,15 +2,26 @@
 name = "torch-multiplatform-demo"
 version = "0.1.0"
 requires-python = ">=3.12.0"
-dependencies = ["colorama>=0.4.6", "torch>=2.6.0", "torchvision>=0.21.0"]
+dependencies = [
+ "rich>=15.0.0",
+ "torch>=2.15.0",
+ "torchvision>=0.29.1",
+]
 
-# If we are on Linux, we assume that we are using CUDA 12.4
+# If we are on Linux, we assume that we are using CUDA 13.2
 # If we are on MacOS, it will use the default repo, which will have mps support
 [tool.uv.sources]
-torch = [{ index = "pytorch-cu124", marker = "sys_platform == 'linux'" }]
-torchvision = [{ index = "pytorch-cu124", marker = "sys_platform == 'linux'" }]
+torch = [{ index = "pytorch-cu132", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cu132", marker = "sys_platform == 'linux'" }]
 
 [[tool.uv.index]]
-name = "pytorch-cu124"
-url = "https://download.pytorch.org/whl/cu124"
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
 explicit = true
+
+[project.scripts]
+torch-multiplatform-demo = "torch_multiplatform_demo.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"

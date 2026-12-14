@@ -1,12 +1,8 @@
-#!/usr/bin/env python3
-
 import os
 
 import torch
 
-from colorama import Fore, init
-
-init(autoreset=True)
+from rich import print
 
 
 def get_torch_device_list() -> list[torch.device]:
@@ -57,9 +53,13 @@ def main():
         print(f"Torch device: {torch_device}")
         try:
             _ = x.to(torch_device)
-            print(f"{Fore.GREEN}    Success!")
         except Exception as err:  # noqa: BLE001 # This is test code
-            print(f"{Fore.RED}    Error\n{err}")
+            print(f"[red]    Error\n{err}")
+            continue
+        if torch_device.type == "cpu":
+            print("[yellow]    Warning: Success, but CPU only, no acceleration")
+        else:
+            print("[green]    Success!")
 
 
 if __name__ == "__main__":
