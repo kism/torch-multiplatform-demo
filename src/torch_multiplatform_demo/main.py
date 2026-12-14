@@ -1,4 +1,5 @@
 import os
+import sys
 
 import torch
 
@@ -40,7 +41,7 @@ def get_torch_device_list() -> list[torch.device]:
 
 def main():
     print(f"Torch: {torch.__version__}")
-    print(f"Python: {os.sys.version}")
+    print(f"Python: {sys.version}")
     print(f"OS: {os.uname().sysname} {os.uname().release} {os.uname().machine}")
     print()
 
@@ -49,6 +50,7 @@ def main():
     print("Generating tensor to send to the devices...")
     x = torch.randn(3, 3)
 
+    accelerated = False
     for torch_device in torch_devices:
         print(f"Torch device: {torch_device}")
         try:
@@ -56,10 +58,12 @@ def main():
         except Exception as err:  # noqa: BLE001 # This is test code
             print(f"[red]    Error\n{err}")
             continue
-        if torch_device.type == "cpu":
-            print("[yellow]    Warning: Success, but CPU only, no acceleration")
-        else:
+        # ponytail: relies on cpu being last in get_torch_device_list()
+        accelerated |= torch_device.type != "cpu"
+        if accelerated:
             print("[green]    Success!")
+        else:
+            print("[yellow]    Warning: Success, but CPU only, no acceleration")
 
 
 if __name__ == "__main__":
